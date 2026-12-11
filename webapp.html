@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Curtis Ladle's web app" />
+        <meta name="author" content="Curtis Ladle" />
+        <title>Web App - Curtis Ladle</title>
+        <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet" type="text/css" />
+        <link href="css/styles.css" rel="stylesheet" />
+        <style>
+            .webapp-page { background: #f5f8ff; color: #26324a; }
+            .webapp-page #sideNav { background-color: #4a82e8 !important; }
+            .webapp-page .resume-section { min-height: 100vh; padding: 5rem 1.5rem; }
+            .webapp-page .resume-section-content { max-width: 58rem; }
+            .webapp-title { margin-bottom: 0.75rem; color: #26324a; font-size: clamp(2.5rem, 6vw, 4rem); }
+            .game-card { max-width: 36rem; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid #dce6f8; border-radius: 1.25rem; background: #fff; box-shadow: 0 1.25rem 3rem rgba(37, 76, 145, 0.1); }
+            .game-help, .game-status { color: #59657a; }
+            .guess-grid { display: grid; gap: 0.45rem; justify-content: center; margin: 1.5rem auto; }
+            .guess-row { display: grid; grid-template-columns: repeat(5, 3rem); gap: 0.45rem; }
+            .guess-tile { display: grid; width: 3rem; height: 3rem; place-items: center; border: 2px solid #dce3ed; border-radius: 0.35rem; color: #26324a; font-size: 1.35rem; font-weight: 800; }
+            .guess-tile.correct { border-color: #5b9b64; background: #5b9b64; color: #fff; }
+            .guess-tile.present { border-color: #d5a83e; background: #d5a83e; color: #fff; }
+            .guess-tile.absent { border-color: #7c8797; background: #7c8797; color: #fff; }
+            .guess-form { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+            .guess-input { flex: 1 1 10rem; min-width: 0; padding: 0.7rem 0.9rem; border: 1px solid #b8c7dd; border-radius: 0.5rem; font: inherit; text-transform: uppercase; }
+            .game-button { padding: 0.7rem 1rem; border: 0; border-radius: 0.5rem; background: #4a82e8; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+            .game-button:hover { background: #376dce; color: #fff; }
+            .game-button:focus-visible, .guess-input:focus-visible { outline: 3px solid #a3bdf0; outline-offset: 2px; }
+            .game-button:disabled, .guess-input:disabled { cursor: not-allowed; opacity: 0.6; }
+            @media (min-width: 992px) { .webapp-page .resume-section { padding: 3rem; } }
+        </style>
+    </head>
+    <body id="page-top" class="webapp-page">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
+            <a class="navbar-brand" href="index.html">
+                <span class="d-block d-lg-none">Curtis Ladle</span>
+                <span class="d-none d-lg-block"><img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="assets/img/profilepicture.PNG" alt="Curtis Ladle" /></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Resume</a></li>
+                    <li class="nav-item"><a class="nav-link" href="fromscratch.html">Interests</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="webapp.html" aria-current="page">Web App</a></li>
+                </ul>
+            </div>
+        </nav>
+        <div class="container-fluid p-0">
+            <section class="resume-section" id="web-app">
+                <div class="resume-section-content">
+                    <h1 class="webapp-title">Golf Wordle</h1>
+                    <div class="game-card">
+                        <p class="game-help">Guess the five-letter golf word in six tries. Green = the letter is in the right spot; gold = it belongs somewhere else.</p>
+                        <div id="guessGrid" class="guess-grid" aria-label="Your guesses"></div>
+                        <p id="gameStatus" class="game-status" aria-live="polite"></p>
+                        <form id="guessForm" class="guess-form">
+                            <label class="visually-hidden" for="guessInput">Your five-letter guess</label>
+                            <input id="guessInput" class="guess-input" type="text" maxlength="5" pattern="[A-Za-z]{5}" autocomplete="off" required placeholder="Enter a word">
+                            <button class="game-button" type="submit">Submit guess</button>
+                        </form>
+                        <button id="newGameButton" class="game-button mt-3" type="button">New game</button>
+                    </div>
+                    <div class="mt-4">
+                        <a class="game-button text-decoration-none" href="index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Resume</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/scripts.js"></script>
+        <script>
+            const golfWords = ['EAGLE', 'BOGEY', 'SLICE', 'DIVOT', 'GREEN', 'DRIVE', 'WEDGE', 'IRONS', 'ROUGH', 'PUTTS'];
+            const grid = document.querySelector('#guessGrid');
+            const form = document.querySelector('#guessForm');
+            const input = document.querySelector('#guessInput');
+            const status = document.querySelector('#gameStatus');
+            const newGameButton = document.querySelector('#newGameButton');
+            let answer = '';
+            let guesses = [];
+            let finished = false;
+
+            function startGame() {
+                answer = golfWords[Math.floor(Math.random() * golfWords.length)];
+                guesses = [];
+                finished = false;
+                input.disabled = false;
+                form.querySelector('button').disabled = false;
+                input.value = '';
+                status.textContent = 'Choose a five-letter golf word.';
+                renderGrid();
+                input.focus();
+            }
+
+            function renderGrid() {
+                grid.replaceChildren();
+                for (let rowIndex = 0; rowIndex < 6; rowIndex++) {
+                    const row = document.createElement('div');
+                    row.className = 'guess-row';
+                    for (let col = 0; col < 5; col++) {
+                        const tile = document.createElement('div');
+                        tile.className = 'guess-tile';
+                        if (guesses[rowIndex]) {
+                            tile.textContent = guesses[rowIndex].word[col];
+                            tile.classList.add(guesses[rowIndex].colors[col]);
+                        }
+                        row.append(tile);
+                    }
+                    grid.append(row);
+                }
+            }
+
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const guess = input.value.trim().toUpperCase();
+                if (!/^[A-Z]{5}$/.test(guess)) {
+                    status.textContent = 'Please enter exactly five letters.';
+                    return;
+                }
+
+                const remaining = answer.split('');
+                const colors = Array(5).fill('absent');
+                for (let i = 0; i < 5; i++) {
+                    if (guess[i] === answer[i]) {
+                        colors[i] = 'correct';
+                        remaining[i] = null;
+                    }
+                }
+                for (let i = 0; i < 5; i++) {
+                    if (colors[i] !== 'correct') {
+                        const matchIndex = remaining.indexOf(guess[i]);
+                        if (matchIndex !== -1) {
+                            colors[i] = 'present';
+                            remaining[matchIndex] = null;
+                        }
+                    }
+                }
+
+                guesses.push({ word: guess, colors });
+                renderGrid();
+                input.value = '';
+                if (guess === answer) {
+                    status.textContent = `Great shot! The word was ${answer}.`;
+                    finished = true;
+                } else if (guesses.length === 6) {
+                    status.textContent = `Out of tries. The word was ${answer}.`;
+                    finished = true;
+                } else {
+                    status.textContent = `${6 - guesses.length} guesses left.`;
+                }
+                if (finished) {
+                    input.disabled = true;
+                    form.querySelector('button').disabled = true;
+                } else {
+                    input.focus();
+                }
+            });
+
+            newGameButton.addEventListener('click', startGame);
+            startGame();
+        </script>
+    </body>
+</html>
